@@ -4,37 +4,39 @@ A multi-model AI orchestration pipeline that chains different LLM providers toge
 
 ## Philosophy
 
-**Worst-to-best model ordering** prevents anchoring bias - weaker models contribute first without being influenced by stronger ones.
+**Create your own model order** - consider which models should contribute first. One approach: weaker models first to prevent anchoring bias. But experiment to find what works for your use case.
 
-**Grok as auditor** - after synthesis, Grok cuts through the BS and identifies uncomfortable truths the other models are avoiding.
+**Create your own roles** - assign each model a role that plays to its strengths. Examples: explorer, analyst, synthesizer, critic, auditor. The prompts are fully customizable.
 
-**Jury vote system** - all 4 models vote on whether the question is resolved. Only unanimous agreement concludes the discussion.
+**Jury vote system** - optionally have all models vote on whether the question is resolved. Unanimous agreement concludes the discussion.
 
-## Pipeline Flow (Config E - Optimized)
+## Example Pipeline Flow
 
 ```
-Gemini 2.5 Pro (grounded wild exploration)
+Model A (role: exploration)
     ↓
-GPT-5.2 (rigorous logical analysis)
+Model B (role: structured analysis)
     ↓
-Claude Sonnet (nuanced synthesis)
+Model C (role: synthesis)
     ↓
-Grok-3 (BS detector + truth extraction)
+Model D (role: critique/audit)
     ↓
-Claude Sonnet (audit-hardened final)
+Model C (role: final synthesis)
     ↓
-[Optional] Jury Vote (all 4 models)
+[Optional] Jury Vote (all models)
 ```
+
+Customize the order, models, and roles to suit your needs.
 
 ## Setup
 
 1. Clone the repo
 2. Copy `.env.example` to `.env` and add your API keys:
    ```
-   ANTHROPIC_API_KEY=sk-ant-...
-   OPENAI_API_KEY=sk-proj-...
-   GOOGLE_API_KEY=AIza...
-   XAI_API_KEY=xai-...
+   ANTHROPIC_API_KEY=your-key-here
+   OPENAI_API_KEY=your-key-here
+   GOOGLE_API_KEY=your-key-here
+   XAI_API_KEY=your-key-here
    ```
 3. Install dependencies:
    ```bash
@@ -43,7 +45,7 @@ Claude Sonnet (audit-hardened final)
 
 ## Usage
 
-### Run a single query with Config E (optimized 5-step):
+### Run a query:
 ```bash
 python parallax_compare.py "Your question here" -c E -v --show-outputs
 ```
@@ -61,31 +63,32 @@ print(f"Votes: {run.jury_verdict.summary()}")
 
 ### Available Configs
 
-| Config | Description | Steps | Cost |
-|--------|-------------|-------|------|
-| A | Frontier models, traditional chain | 5 | ~$0.08 |
-| B | Budget alternative | 4 | ~$0.03 |
-| C | Multi-synthesis with auditor | 6 | ~$0.07 |
-| D | Frontier hybrid (original) | 6 | ~$0.13 |
-| E | Optimized frontier (recommended) | 5 | ~$0.10 |
+| Config | Description | Steps |
+|--------|-------------|-------|
+| A | Traditional sequential chain | 5 |
+| B | Budget alternative | 4 |
+| C | Multi-synthesis with auditor | 6 |
+| D | Extended hybrid | 6 |
+| E | Optimized (recommended starting point) | 5 |
+
+Modify the configs in `parallax_compare.py` to create your own.
 
 ## Key Features
 
-- **Model-specific prompts** - each model is prompted for its unique strengths
+- **Multi-provider support** - OpenAI, Anthropic, Google, xAI
+- **Customizable roles** - define what each model does
+- **Customizable order** - chain models in any sequence
 - **Cost tracking** - per-step and total cost estimation
 - **Latency tracking** - timing for each API call
-- **Grok audit** - forces identification of uncomfortable truths
-- **Jury vote** - unanimous consensus system for resolution
+- **Jury vote** - optional consensus system for resolution
 
-## Example Output
+## Customization
 
-Grok's audit typically includes:
-- What's solid vs. hand-wavy nonsense
-- What they're dancing around
-- The REAL answer stripped of hedging
-- The ONE uncomfortable truth being avoided
-- Rating (1-10) of the synthesis quality
-- The ONE thing to actually do
+Edit the `CONFIGS` dictionary and `run_config_*` methods in `parallax_compare.py` to:
+- Change model order
+- Modify role prompts
+- Add/remove pipeline steps
+- Create entirely new configurations
 
 ## License
 

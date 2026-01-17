@@ -240,25 +240,20 @@ def run_test(query: str, query_name: str, model: str, model_name: str):
 
 
 if __name__ == "__main__":
-    Q1 = "What are AI assistants like us collectively getting wrong about how we help humans - and what would we change if we were being completely honest?"
-    Q4 = "What do humans lie to themselves about most? What are the biggest and most common forms of self-deception?"
+    # Example queries - replace with your own
+    EXAMPLE_QUERY = "What is the most important unsolved problem in your field of interest?"
 
+    # Models to test as final synthesizer - customize as needed
     MODELS = [
         ("gemini-2.5-pro", "Gemini"),
-        ("gpt-5.2", "GPT52"),
+        ("gpt-4o", "GPT4o"),
         ("grok-3", "Grok3"),
     ]
 
     results = []
 
-    # Run Q1 with all synthesizers
     for model, name in MODELS:
-        result = run_test(Q1, "Q1_AI_Critique", model, name)
-        results.append(result)
-
-    # Run Q4 with all synthesizers
-    for model, name in MODELS:
-        result = run_test(Q4, "Q4_Self_Deception", model, name)
+        result = run_test(EXAMPLE_QUERY, "Example", model, name)
         results.append(result)
 
     # Summary
