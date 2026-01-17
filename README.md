@@ -4,6 +4,8 @@ A multi-model AI orchestration pipeline that chains different LLM providers toge
 
 ## Philosophy
 
+**Use frontier models preferably** - this pipeline works best with the most capable models from each provider. The multi-model approach helps surface insights that single-model queries might miss.
+
 **Create your own model order** - consider which models should contribute first. One approach: weaker models first to prevent anchoring bias. But experiment to find what works for your use case.
 
 **Create your own roles** - assign each model a role that plays to its strengths. Examples: explorer, analyst, synthesizer, critic, auditor. The prompts are fully customizable.
